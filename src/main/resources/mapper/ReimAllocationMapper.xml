@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.fk.reim.mapper.ReimAllocationMapper">
+
+    <select id="listByMainId" resultType="com.fk.reim.entity.ReimAllocation">
+        SELECT
+            id, reim_main_id, sort_no,
+            alloc_company_id, alloc_company_no, alloc_company_name,
+            project_id, project_no, project_name,
+            alloc_ratio, alloc_amount,
+            is_deleted, create_time, update_time
+        FROM fk_reim_allocation
+        WHERE reim_main_id = #{reimMainId}
+          AND is_deleted = 0
+        ORDER BY sort_no
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO fk_reim_allocation (
+        id, reim_main_id, sort_no,
+        alloc_company_id, alloc_company_no, alloc_company_name,
+        project_id, project_no, project_name,
+        alloc_ratio, alloc_amount,
+        is_deleted, create_time, update_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.id},
+            #{item.reimMainId},
+            #{item.sortNo},
+            #{item.allocCompanyId},
+            #{item.allocCompanyNo},
+            #{item.allocCompanyName},
+            #{item.projectId},
+            #{item.projectNo},
+            #{item.projectName},
+            #{item.allocRatio},
+            #{item.allocAmount},
+            0,
+            NOW(),
+            NOW()
+            )
+        </foreach>
+    </insert>
+
+    <update id="deleteByReimMainId">
+            UPDATE fk_reim_allocation
+            SET is_deleted = 1, update_time = NOW()
+            WHERE reim_main_id = #{reimMainId}
+            AND is_deleted = 0
+    </update>
+</mapper>

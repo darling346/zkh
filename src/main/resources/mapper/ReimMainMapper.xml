@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fk.reim.mapper.ReimMainMapper">
+
+    <select id="selectPageVO" resultType="com.fk.reim.vo.ReimMainVO">
+        SELECT
+        id,
+        bill_no,
+        bill_status,
+        reimbursement_title,
+        reimburser_name,
+        reim_department_name,
+        reim_company_name,
+        business_type_name,
+        business_trip_reason,
+        subsidy_total,
+        meal_allowance,
+        transportation_allowance,
+        phone_allowance,
+        reviewer_name,
+        review_remark,
+        review_time,
+        create_time,
+        update_time
+        FROM fk_reim_main
+        WHERE is_deleted = 0
+        <if test="dto.billNo != null and dto.billNo != ''">
+            AND bill_no LIKE CONCAT('%', #{dto.billNo}, '%')
+        </if>
+        <if test="dto.reimbursementTitle != null and dto.reimbursementTitle != ''">
+            AND reimbursement_title LIKE CONCAT('%', #{dto.reimbursementTitle}, '%')
+        </if>
+        <if test="dto.businessTripReason != null and dto.businessTripReason != ''">
+            AND business_trip_reason LIKE CONCAT('%', #{dto.businessTripReason}, '%')
+        </if>
+        <if test="dto.reimCompanyId != null and dto.reimCompanyId != ''">
+            AND reim_company_id = #{dto.reimCompanyId}
+        </if>
+        <if test="dto.reimDepartmentId != null and dto.reimDepartmentId != ''">
+            AND reim_department_id = #{dto.reimDepartmentId}
+        </if>
+        <if test="dto.reimburserId != null and dto.reimburserId != ''">
+            AND reimburser_id = #{dto.reimburserId}
+        </if>
+        <if test="dto.businessTypeId != null and dto.businessTypeId != ''">
+            AND business_type_id = #{dto.businessTypeId}
+        </if>
+        <if test="dto.billStatus != null">
+            AND bill_status = #{dto.billStatus}
+        </if>
+        <if test="dto.onlyPending != null and dto.onlyPending">
+            AND bill_status IN (1, 3, 4)
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

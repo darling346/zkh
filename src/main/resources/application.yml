@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    #数据库连接配置
+    url: jdbc:mysql://localhost:3306/fk_reim?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 1234
+
+    #连接池配置
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+      idle-timeout: 30000
+      connection-timeout: 30000
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  global-config:
+    #数据库全局配置
+    db-config:
+      id-type: ASSIGN_ID
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+server:
+  port: 8088
+
+jwt:
+  secret: fk-reim-service-jwt-secret-key-2024-must-be-at-least-256-bits-long-for-hmac-sha256
+  expiration: 86400000
